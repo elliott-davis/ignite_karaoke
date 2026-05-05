@@ -117,7 +117,7 @@ func (g *AiGenerator) GenerateBusinessIdea(ctx context.Context) (string, string,
 	var resp *genai.GenerateContentResponse
 	err = retryWithBackoff(ctx, DefaultRetryConfig, func() error {
 		var apiErr error
-		resp, apiErr = g.client.Models.GenerateContent(ctx, "gemini-1.5-pro-latest", prompt, config)
+		resp, apiErr = g.client.Models.GenerateContent(ctx, "gemini-3.1-pro-preview", prompt, config)
 		return apiErr
 	})
 
@@ -197,7 +197,7 @@ func (g *AiGenerator) GenerateImagePrompt(ctx context.Context) (string, error) {
 	var resp *genai.GenerateContentResponse
 	err = retryWithBackoff(ctx, DefaultRetryConfig, func() error {
 		var apiErr error
-		resp, apiErr = g.client.Models.GenerateContent(ctx, "gemini-1.5-pro-latest", prompt, config)
+		resp, apiErr = g.client.Models.GenerateContent(ctx, "gemini-3.1-pro-preview", prompt, config)
 		return apiErr
 	})
 
@@ -210,7 +210,8 @@ func (g *AiGenerator) GenerateImagePrompt(ctx context.Context) (string, error) {
 
 func (g *AiGenerator) GenerateImage(ctx context.Context, prompt string) (string, error) {
 	config := &genai.GenerateImagesConfig{
-		NumberOfImages: 1,
+		NumberOfImages:   1,
+		PersonGeneration: genai.PersonGenerationAllowAll,
 	}
 
 	var response *genai.GenerateImagesResponse
@@ -218,7 +219,7 @@ func (g *AiGenerator) GenerateImage(ctx context.Context, prompt string) (string,
 		var apiErr error
 		response, apiErr = g.client.Models.GenerateImages(
 			ctx,
-			"imagen-3.0-generate-002",
+			"imagen-4.0-generate-001",
 			"generate an image of: "+prompt,
 			config,
 		)
